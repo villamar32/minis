@@ -1,0 +1,29 @@
+version: "2"
+
+services:
+
+  samba:
+    image:  dperson/samba:amd64
+    restart: always
+    command: '-u "villasmb;password" -s "media;/media;yes;no" -s "downloads;/downloads;yes;no"'
+    stdin_open: true
+    tty: true
+    ports:
+      - 139:139
+      - 445:445
+    volumes:
+      - /usr/share/zoneinfo/America/Guayaquil:/etc/localtime
+      - /home/villa/samba/media:/media
+      - /home/villa/samba/downloads:/downloads
+
+  rtorrent:
+    image: linuxserver/rutorrent
+    ports:
+      - 80:80
+      - 51413:51413
+      - 6881:6881/udp
+      - 5000:5000
+    volumes:
+      - /home/villa/samba/torrents-config/rtorrent:/config/rtorrent
+      - /home/villa/samba/downloads:/downloads
+    restart: always

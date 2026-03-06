@@ -1,0 +1,28 @@
+title: "HomeLab"
+subtitle: "Servicios"
+logo: "assets/logo.png"
+
+services:
+  - name: "Red"
+    items:
+      - name: "Pi-hole"
+        icon: "fas fa-shield-alt"
+        url: "http://pihole.lan/admin"
+
+  - name: "Descargas"
+    items:
+      - name: "rTorrent"
+        icon: "fas fa-download"
+        url: "http://rtorrent.lan"
+
+  - name: "Infra"
+    items:
+      - name: "Nginx"
+        icon: "fas fa-network-wired"
+        url: "http://proxy.lan"
+
+  - name: "HomeLab"
+    items:
+      - name: "Homer"
+        icon: "fas fa-flask"
+        url: "http://home.lan"
